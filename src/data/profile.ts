@@ -26,7 +26,7 @@ export const identity = {
 /** Bio paragraphs, adapted from the live Projects section. */
 export const bio = [
   `Experienced software engineer with ${yearsOfExperience}+ years in web development.`,
-  "I build user-facing products end to end and own what they do for the business: the UX, the quality bar, and the metrics a change is supposed to move. I work with product and business owners on what gets built, and I grow the engineers around me through mentoring and review. TypeScript and system architecture are the tools, not the job.",
+  "I create products and experiences. I help businesses cover their product needs. In my current position I work with product owners, marketing, design and testers to deliver features and answer why something is valuable or useless. After delivery I study and review UX, product analytics, tech monitoring and regressions. I design entire systems. RutaExam, a full-featured driving school for test preparation, is one of them. My technical leading includes performance planning, technical guidance and support, formal and informal mentorship, and code review.",
   "Exploring the realm of open-source software, eagerly anticipating personal growth and development in this domain.",
 ] as const;
 
@@ -212,21 +212,25 @@ export interface Project {
  * one-sitting spike or an abandoned experiment does not go on this page no
  * matter how good its topic sounds.
  *
- * Copy rules, and they are not stylistic. Every item is framed at the concept
- * level: what it is, why it is hard, what came out. No code, no file paths, no
- * commit counts, no line counts, no issue numbers — anything sharper than a
- * concept belongs in a conversation, not on a page. Never invent a metric: if a
- * number was not verified, it is absent, not rounded. Private work is described
- * without a link and carries no star count, because it has none to carry.
+ * Copy rules, and they are not stylistic. `description` says what the thing is
+ * in one plain line. `detail` names the specific work: products, tools and the
+ * decisions behind them. `outcome` says what changed, as a fact, and stops
+ * there: no moral, no "rather than", no "X, not Y", no closing line that
+ * restates the entry. Entries should not share a sentence shape. No code, no
+ * file paths, no commit counts, no line counts, no issue numbers. Never invent a
+ * metric: if a number was not verified, it is absent, not rounded. Private work
+ * is described without a link and carries no star count, because it has none to
+ * carry. Rationale: .analysis/a16z-ai-writing-habits.md and
+ * .analysis/detector-evidence.md.
  */
 export const projects: Project[] = [
   {
     name: "Agent Code Review",
-    description: "Every change needs senior review, and senior attention is the scarcest resource an engineering org has.",
+    description: "The code review platform my company runs on every pull request.",
     detail:
-      "I built the company's review platform. Specialist reviewers read a change along separate axes, and an adversarial stage tries to disprove each finding before a human sees it, so what reaches the author is short enough to actually get read. Cost and time budgets bound what any single review can spend. It is advisory by default with independent kill paths, so a system I own can never block someone else's merge.",
+      "I built it. Several AI reviewers read each change, each one for a different concern. A second pass then tries to knock down every finding, and only what survives reaches the author. Each review has a cost and time budget. It can advise, and it cannot block a merge.",
     outcome:
-      "Runs on every pull request across the company, including on its own changes. Review stopped depending on who had a free afternoon — the floor is the same on a quiet week and a release week.",
+      "Runs on every pull request in the company, including its own. A first review no longer waits for a senior engineer to have time.",
     mark: "AR",
     language: "TypeScript",
     year: 2026,
@@ -235,11 +239,10 @@ export const projects: Project[] = [
   },
   {
     name: "RutaExam",
-    description: "A driving-theory exam trainer for Spain, built on the official DGT syllabus and served in Spanish and English.",
+    description: "Driving theory practice for Spain's DGT exam, in Spanish and English.",
     detail:
-      "I built it and run it on my own: practice tests and mock exams, a vocabulary layer over the questions, a road-signs registry and written guides. It runs on React and TanStack Start at the edge on Cloudflare, with its database and media storage alongside, Stripe subscriptions behind a Pro tier, a scheduled Telegram bot, an end-to-end browser suite over the real flows, and error monitoring.",
-    outcome:
-      "It operates as a business rather than a portfolio piece — it takes payments, serves learners in two languages, and deploys itself.",
+      "Mine, built and run alone. Practice tests and mock exams, a road-signs registry, written guides, and a vocabulary layer that explains the words in each question. React and TanStack Start on Cloudflare, with the database and media storage there too. Stripe handles the Pro subscription. A Telegram bot runs on an hourly schedule. A Playwright suite covers the real flows, and Sentry catches what it misses.",
+    outcome: "It takes payments in euros and deploys itself on every push to main.",
     link: "https://rutaexam.com",
     mark: "RX",
     language: "TypeScript",
@@ -249,11 +252,11 @@ export const projects: Project[] = [
   },
   {
     name: "Solana Payments SDK",
-    description: "Streaming payments release money second by second, and a rounding error is somebody's salary.",
+    description: "The public TypeScript SDK partner teams use for token vesting and distribution on Solana.",
     detail:
-      "I own the public toolkit other teams build on for vesting and token distribution. I redesigned its public interface one operation at a time, each change landing with its tests, so integrators upgrade without rewrites. I own the published packages end to end: module formats, release channels, documentation, supply chain.",
+      "I maintain it. Streamed payments release money every second, so a rounding error in the SDK changes what someone gets paid. I rebuilt the public API one method at a time and shipped each change with its tests. Integrators upgrade without rewriting their code. I also run the published packages: module formats, release channels, docs and supply-chain checks.",
     outcome:
-      "The integration surface partner teams commit to. Public and versioned, so a team can adopt it without a conversation, and a breaking change is a decision rather than an accident.",
+      "Teams adopt it from the public package without a conversation with us, and a breaking change only ships as a new version.",
     link: "https://github.com/streamflow-finance/js-sdk",
     mark: "SF",
     language: "TypeScript",
@@ -264,11 +267,11 @@ export const projects: Project[] = [
   },
   {
     name: "Token Vesting Platform",
-    description: "Teams run vesting schedules, airdrops and launches through this product with real funds.",
+    description: "The web app where teams run token vesting, airdrops and launches with real funds.",
     detail:
-      "One of its principal engineers since 2023, working where money and trust meet: the wallet connection path, the signing and confirmation flow, and the browser suite that drives the entire journey end to end so a release ships on evidence rather than on someone clicking through.",
+      "One of its principal engineers since 2023. I work on the parts that touch user funds: wallet connection, transaction signing and confirmation. I also built the browser suite that walks the whole journey, wallet included, and every release has to pass it.",
     outcome:
-      "The flows customers pay for became things the team can change without holding its breath. Releases are gated by a suite that exercises the real path, wallet included, rather than by hope.",
+      "The team changes the paid flows regularly now. The suite catches a broken path before a customer does.",
     mark: "TV",
     language: "TypeScript",
     year: 2026,
@@ -277,12 +280,10 @@ export const projects: Project[] = [
   },
   {
     name: "Shipped Web Product",
-    description:
-      "Most side projects stop at the demo; in gifting, the awkward parts are the product: money, other people's data, moderation.",
+    description: "A wishlist and gifting web app, built with one other engineer.",
     detail:
-      "A wishlist and gifting product I built end to end with one other engineer, where I am the larger contributor: accounts and social sign-in, payments, media handling, monitoring. I also built the self-serve advertising system, so vendors buy placements without a salesperson in the loop.",
-    outcome:
-      "It operates as a business rather than a portfolio piece — it takes money, serves vendors who buy their own placements, and deploys itself.",
+      "I did the larger share: accounts and social sign-in, payments, media uploads, monitoring, moderation and the handling of other people's data. I also built the self-serve ad system, where vendors buy placements themselves.",
+    outcome: "Live, with paying users and vendors who buy ad placements without a salesperson.",
     mark: "UP",
     language: "PHP",
     year: 2026,
@@ -291,11 +292,10 @@ export const projects: Project[] = [
   },
   {
     name: "Measured Agent Skills",
-    description: "Everyone claims their prompt made the model better, and almost nobody measures it.",
+    description: "Reusable skills for coding agents, each with a harness that measures whether it helps.",
     detail:
-      "Instruction sets normally grow by accumulation, because measuring them is harder than writing them. I packaged reusable agent skills and gave each one a harness that runs the same task twice, once with the skill and once without, then has independent judges score both runs on whether the facts survived and the filler went.",
-    outcome:
-      "An instruction change either wins that comparison or does not ship. Prompt work stops being a matter of taste and gets a pass/fail gate.",
+      "The harness runs the same task twice, with the skill and without, then independent judges score both outputs: did the facts survive, did the filler go. I wrote the skills and the harness.",
+    outcome: "A skill change ships only when it beats the run without it.",
     mark: "EV",
     language: "TypeScript",
     year: 2026,
@@ -304,12 +304,11 @@ export const projects: Project[] = [
   },
   {
     name: "Education Platform at Scale",
-    description:
-      "An education platform's public pages only earn traffic if search engines can read them, and a single-page app hides its content by default.",
+    description: "Senior engineer on a large online-education platform, 2020 to 2023.",
     detail:
-      "Senior engineer on a large online-education platform from 2020 to 2023. I made a large Angular single-page app readable to search engines and fast on real devices, taking its public learning site to about 2M monthly visits and over 200k newly indexed pages. I also built the billing front end with its subscription and refund flows, looked after the Nx monorepo the platform's projects shipped from, and ran the technical reviews that broke large work into deliverable pieces.",
+      "Its public pages were a large Angular single-page app that search engines could barely read. I made it crawlable and fast on real devices, and the public learning site went to about 2M monthly visits and over 200k newly indexed pages. I also built the billing front end with subscriptions and refunds, looked after the Nx monorepo the platform shipped from, and ran the technical reviews that cut large work into deliverable pieces.",
     outcome:
-      "Search traffic became something the team could grow on purpose, paying customers got subscription and refund flows that held up, and the shared build pipeline got substantially faster.",
+      "The team could plan search-traffic work and see it land. The shared build got much faster.",
     mark: "ED",
     language: "TypeScript",
     year: 2023,
