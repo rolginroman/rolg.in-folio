@@ -275,6 +275,7 @@ export const projects: Project[] = [
       "Front-end tech lead since 2023. I built the vesting and launch flows users pay through, the wallet connection and transaction signing path, and the design system on Radix and Tailwind that three of our apps share. I cut load time on the heavy screens, read product analytics to decide what to change in the UX, and wrote the Playwright suite that walks each flow with a real wallet.",
     outcome:
       "Every release passes that suite before it ships, wallet included.",
+    link: "https://streamflow.finance",
     mark: "TV",
     language: "TypeScript",
     year: 2026,
