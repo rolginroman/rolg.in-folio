@@ -184,12 +184,6 @@ export interface Project {
    * consumers must render it as plain text rather than as a dead anchor.
    */
   link?: string;
-  /**
-   * Extra public URLs when the work is spread over several sites. Rendered as
-   * small links inside the row, so only use alongside an absent `link`: a row
-   * that is itself an anchor cannot hold anchors.
-   */
-  links?: { label: string; href: string }[];
   /** Icon in src/icons, usable with astro-icon. Absent for repos with no mark. */
   svg?: string;
   /** Two- or three-character typographic mark, for designs that set marks in type. */
@@ -319,11 +313,7 @@ export const projects: Project[] = [
       "Its public pages were a large Angular single-page app that search engines could barely read. I made it crawlable and fast on real devices, and the public learning site went to about 2M monthly visits and over 200k newly indexed pages. I also built the billing front end with subscriptions and refunds, looked after the Nx monorepo the platform shipped from, and ran the technical reviews that cut large work into deliverable pieces.",
     outcome:
       "The team could plan search-traffic work and see it land. The shared build got much faster.",
-    links: [
-      { label: "skyeng.ru", href: "https://skyeng.ru" },
-      { label: "skysmart.ru", href: "https://skysmart.ru" },
-      { label: "resh.skysmart.ru", href: "https://resh.skysmart.ru" },
-    ],
+    link: "https://resh.skysmart.ru",
     mark: "ED",
     language: "TypeScript",
     year: 2023,
