@@ -198,6 +198,8 @@ export interface Project {
   stars?: number;
   /** Year the work was last active. */
   year: number;
+  /** First year on the work, when it spans several. Rendered as `since–year`. */
+  since?: number;
   /** `work` = contribution to a shared codebase. `own` = a repo I own. */
   kind: "work" | "own";
   /** Short tags for filtering or display. */
@@ -275,6 +277,7 @@ export const projects: Project[] = [
     mark: "TV",
     language: "TypeScript",
     year: 2026,
+    since: 2023,
     kind: "work",
     tags: ["React", "Nx monorepo", "end-to-end testing", "Web3 wallets"],
   },
@@ -286,7 +289,7 @@ export const projects: Project[] = [
     outcome: "Live, with paying users and vendors who buy ad placements without a salesperson.",
     mark: "UP",
     language: "PHP",
-    year: 2026,
+    year: 2025,
     kind: "own",
     tags: ["Laravel", "React", "payments", "CI/CD"],
   },
@@ -312,6 +315,7 @@ export const projects: Project[] = [
     mark: "ED",
     language: "TypeScript",
     year: 2023,
+    since: 2020,
     kind: "work",
     tags: ["Angular", "Nx monorepo", "SEO & Core Web Vitals", "billing"],
   },

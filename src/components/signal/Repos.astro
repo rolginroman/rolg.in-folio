@@ -42,7 +42,7 @@ const linkAttrs = (link?: string) => (link ? { href: link, target: "_blank", rel
                 <span class="meta">
                   <span class="sg-value">{project.language}</span>
                   <span class="sg-label">
-                    {project.year} · {project.kind === "work" ? "Contributor" : "Author"}
+                    {project.since ? `${project.since}–${project.year}` : project.year} · {project.kind === "work" ? "Contributor" : "Author"}
                   </span>
                   {project.kind === "own" && project.stars ? (
                     <span class="sg-label">Stars {pad(project.stars)}</span>
