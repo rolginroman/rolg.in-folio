@@ -264,6 +264,7 @@ export const projects: Project[] = [
     language: "TypeScript",
     stars: 166,
     year: 2026,
+    since: 2023,
     kind: "work",
     tags: ["Solana", "SDK design", "TypeScript", "release engineering"],
   },
