@@ -184,6 +184,12 @@ export interface Project {
    * consumers must render it as plain text rather than as a dead anchor.
    */
   link?: string;
+  /**
+   * Extra public URLs when the work is spread over several sites. Rendered as
+   * small links inside the row, so only use alongside an absent `link`: a row
+   * that is itself an anchor cannot hold anchors.
+   */
+  links?: { label: string; href: string }[];
   /** Icon in src/icons, usable with astro-icon. Absent for repos with no mark. */
   svg?: string;
   /** Two- or three-character typographic mark, for designs that set marks in type. */
@@ -256,7 +262,7 @@ export const projects: Project[] = [
     name: "Solana Payments SDK",
     description: "The public TypeScript SDK partner teams use for token vesting and distribution on Solana.",
     detail:
-      "I maintain it. Streamed payments release money every second, so a rounding error in the SDK changes what someone gets paid. I rebuilt the public API one method at a time and shipped each change with its tests. Integrators upgrade without rewriting their code. I also run the published packages: module formats, release channels, docs and supply-chain checks.",
+      "I maintain it. I rebuilt the public API one method at a time and shipped each change with its tests. Integrators upgrade without rewriting their code. I also run the published packages: module formats, release channels, docs and supply-chain checks.",
     outcome:
       "Teams adopt it from the public package without a conversation with us, and a breaking change only ships as a new version.",
     link: "https://github.com/streamflow-finance/js-sdk",
@@ -272,9 +278,9 @@ export const projects: Project[] = [
     name: "Token Vesting Platform",
     description: "The web app where teams run token vesting, airdrops and launches with real funds.",
     detail:
-      "One of its principal engineers since 2023. I work on the parts that touch user funds: wallet connection, transaction signing and confirmation. I also built the browser suite that walks the whole journey, wallet included, and every release has to pass it.",
+      "Front-end tech lead since 2023. I built the vesting and launch flows users pay through, the wallet connection and transaction signing path, and the design system on Radix and Tailwind that three of our apps share. I cut load time on the heavy screens, read product analytics to decide what to change in the UX, and wrote the Playwright suite that walks each flow with a real wallet.",
     outcome:
-      "The team changes the paid flows regularly now. The suite catches a broken path before a customer does.",
+      "Every release passes that suite before it ships, wallet included.",
     mark: "TV",
     language: "TypeScript",
     year: 2026,
@@ -313,6 +319,11 @@ export const projects: Project[] = [
       "Its public pages were a large Angular single-page app that search engines could barely read. I made it crawlable and fast on real devices, and the public learning site went to about 2M monthly visits and over 200k newly indexed pages. I also built the billing front end with subscriptions and refunds, looked after the Nx monorepo the platform shipped from, and ran the technical reviews that cut large work into deliverable pieces.",
     outcome:
       "The team could plan search-traffic work and see it land. The shared build got much faster.",
+    links: [
+      { label: "skyeng.ru", href: "https://skyeng.ru" },
+      { label: "skysmart.ru", href: "https://skysmart.ru" },
+      { label: "resh.skysmart.ru", href: "https://resh.skysmart.ru" },
+    ],
     mark: "ED",
     language: "TypeScript",
     year: 2023,

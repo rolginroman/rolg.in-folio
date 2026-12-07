@@ -37,6 +37,15 @@ const linkAttrs = (link?: string) => (link ? { href: link, target: "_blank", rel
                   {project.detail && <span class="detail">{project.detail}</span>}
                   <span class="outcome">{project.outcome}</span>
                   <span class="tags sg-label">{project.tags.join(" · ")}</span>
+                  {project.links && !project.link && (
+                    <span class="links sg-label">
+                      {project.links.map((l) => (
+                        <a href={l.href} target="_blank" rel="noopener noreferrer">
+                          {l.label}
+                        </a>
+                      ))}
+                    </span>
+                  )}
                 </span>
 
                 <span class="meta">
@@ -163,6 +172,22 @@ const linkAttrs = (link?: string) => (link ? { href: link, target: "_blank", rel
 
   .tags {
     padding-top: 0.125rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .links a {
+    color: var(--ink-1);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .links a:hover {
+    color: var(--ink-0);
   }
 
   .meta {
