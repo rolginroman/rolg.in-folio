@@ -15,8 +15,8 @@ export const identity = {
   shortName: "Roman",
   handle: "rolginroman",
   domain: "rolg.in",
-  /** GitHub bio, verbatim. */
-  role: "Frontend Engineer / Mentor / Consultant",
+  /** Role line under the name. Keep the GitHub bio in step with it. */
+  role: "Product Engineer / Frontend / Mentor",
   /** Current headline on the live site. */
   tagline: "I build web apps",
   location: "Barcelona, Spain",
@@ -444,10 +444,10 @@ export const sections = [
 ] as const;
 
 export const seo = {
-  title: "Roman Rolgin - Frontend Engineer, Mentor, Consultant",
+  title: "Roman Rolgin - Product Engineer, Frontend & TypeScript",
   description:
-    "Roman Rolgin, frontend engineer in Barcelona. Web products in TypeScript, React and Angular, from idea to launch. Work, open-source fixes, CV and contact.",
-  twitterDescription: "Frontend engineer in Barcelona. Web products in TypeScript, from idea to launch.",
+    "Roman Rolgin, product engineer in Barcelona. Frontend and TypeScript, web products from idea to launch. Work, open-source fixes, CV and contact.",
+  twitterDescription: "Product engineer in Barcelona. Frontend and TypeScript, web products from idea to launch.",
   twitterCreator: "@rolginroman",
-  imageAlt: "Roman Rolgin, frontend engineer",
+  imageAlt: "Roman Rolgin, product engineer",
 } as const;
