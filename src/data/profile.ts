@@ -444,9 +444,10 @@ export const sections = [
 ] as const;
 
 export const seo = {
-  title: "I'm Rolgin Roman 🚀",
-  description: "Rolgin Roman's personal website with social media links and several examples of work",
-  twitterDescription: "Software engineer 👨🏻‍💻 Web adept",
+  title: "Roman Rolgin - Frontend Engineer, Mentor, Consultant",
+  description:
+    "Roman Rolgin, frontend engineer in Barcelona. Web products in TypeScript, React and Angular, from idea to launch. Work, open-source fixes, CV and contact.",
+  twitterDescription: "Frontend engineer in Barcelona. Web products in TypeScript, from idea to launch.",
   twitterCreator: "@rolginroman",
-  imageAlt: "Rolgin Roman website",
+  imageAlt: "Roman Rolgin, frontend engineer",
 } as const;
