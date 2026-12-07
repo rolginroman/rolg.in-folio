@@ -26,7 +26,7 @@ export const identity = {
 /** Bio paragraphs, adapted from the live Projects section. */
 export const bio = [
   `Experienced software engineer with ${yearsOfExperience}+ years in web development.`,
-  "I create products and experiences, and I stay with them after launch. I work with product owners, marketing, design and testers to ship features and to answer why something is valuable or useless. Once it ships I watch the UX, the product analytics, the monitoring and the regressions. I design entire systems. I also lead engineers: performance planning, technical guidance, formal and informal mentorship, and code review.",
+  "I create products and experiences, and I stay with them after launch. I own the whole product with the business: why it should exist, how it gets built, and what happens once real people use it. I design entire systems. I also lead engineers: performance planning, technical guidance, formal and informal mentorship, and code review.",
   "Exploring the realm of open-source software, eagerly anticipating personal growth and development in this domain.",
 ] as const;
 
