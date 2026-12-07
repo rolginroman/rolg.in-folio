@@ -446,8 +446,8 @@ export const sections = [
 export const seo = {
   title: "Roman Rolgin - Product Engineer, Frontend & TypeScript",
   description:
-    "Roman Rolgin, product engineer in Barcelona. Frontend and TypeScript, web products from idea to launch. Work, open-source fixes, CV and contact.",
-  twitterDescription: "Product engineer in Barcelona. Frontend and TypeScript, web products from idea to launch.",
+    "Roman Rolgin, product engineer in Barcelona. Products, SDKs and agent tooling in TypeScript, from idea to launch. Work, open-source fixes, CV and contact.",
+  twitterDescription: "Product engineer in Barcelona. Products, SDKs and agent tooling in TypeScript, from idea to launch.",
   twitterCreator: "@rolginroman",
   imageAlt: "Roman Rolgin, product engineer",
 } as const;
